@@ -1,0 +1,58 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "restore api",
+      "type": "shell",
+      "options": {
+        "cwd": "${workspaceFolder}/api"
+      },
+      "command": "dotnet restore"
+    },
+    {
+      "label": "build api",
+      "type": "shell",
+      "dependsOn": "restore api",
+      "options": {
+        "cwd": "${workspaceFolder}/api"
+      },
+      "command": "dotnet build"
+    },
+    {
+      "label": "run api",
+      "type": "shell",
+      "dependsOn": "build api",
+      "options": {
+        "cwd": "${workspaceFolder}/api"
+      },
+      "command": "dotnet run --no-build"
+    },
+    {
+      "label": "watch api",
+      "type": "shell",
+      "options": {
+        "cwd": "${workspaceFolder}/api"
+      },
+      "command": "dotnet watch run",
+      "problemMatcher": "$msCompile",
+      "isBackground": true
+    },
+    {
+      "label": "npm install (web)",
+      "type": "shell",
+      "options": {
+        "cwd": "${workspaceFolder}/web"
+      },
+      "command": "npm install"
+    },
+    {
+      "label": "ng serve",
+      "type": "shell",
+      "dependsOn": "npm install (web)",
+      "options": {
+        "cwd": "${workspaceFolder}/web"
+      },
+      "command": "npx ng serve --host 0.0.0.0 --port 4200"
+    }
+  ]
+}
