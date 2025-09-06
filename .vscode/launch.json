@@ -1,31 +1,16 @@
 {
-  "version": "0.2.0",
-  "compounds": [
-    { "name": "API + Angular", "configurations": ["API (.NET)", "Angular (Chrome)"] },
-    { "name": "API (watch) + Angular", "configurations": ["API (.NET) - Attach (watch)", "Angular (Chrome)"], "preLaunchTask": "watch api" }
-  ],
   "configurations": [
     {
       "name": "API (.NET)",
       "type": "coreclr",
       "request": "launch",
       "preLaunchTask": "build api",
-      "program": "${workspaceFolder}/api/bin/Debug/net8.0/api.dll",
+      "program": "${workspaceFolder}/api/bin/Debug/net9.0/api.dll",
       "cwd": "${workspaceFolder}/api",
       "env": { "ASPNETCORE_URLS": "http://+:5000" },
-      "justMyCode": true,
-      "stopAtEntry": false
-    },
-    {
-      // Start "dotnet watch run" via the compound's preLaunchTask, then attach
-      "name": "API (.NET) - Attach (watch)",
-      "type": "coreclr",
-      "request": "attach",
-      // VS Code will show container processes; you can pick the dotnet process
-      // Optionally, uncomment and use processName if you prefer auto-attach:
-      // "processName": "dotnet",
       "justMyCode": true
     },
+    { "name": "API (.NET) - Attach (watch)", "type": "coreclr", "request": "attach", "justMyCode": true },
     {
       "name": "Angular (Chrome)",
       "type": "pwa-chrome",
@@ -34,10 +19,11 @@
       "webRoot": "${workspaceFolder}/web",
       "preLaunchTask": "ng serve",
       "sourceMaps": true,
-      "resolveSourceMapLocations": [
-        "${workspaceFolder}/web/**",
-        "!**/node_modules/**"
-      ]
+      "resolveSourceMapLocations": ["${workspaceFolder}/web/**","!**/node_modules/**"]
     }
+  ],
+  "compounds": [
+    { "name": "API + Angular", "configurations": ["API (.NET)", "Angular (Chrome)"] },
+    { "name": "API (watch) + Angular", "configurations": ["API (.NET) - Attach (watch)", "Angular (Chrome)"], "preLaunchTask": "watch api" }
   ]
 }
