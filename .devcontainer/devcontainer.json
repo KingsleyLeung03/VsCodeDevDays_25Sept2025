@@ -1,0 +1,35 @@
+{
+  "image": "mcr.microsoft.com/devcontainers/dotnet:8.0",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "20" },
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+  "remoteUser": "vscode",
+  "forwardPorts": [4200, 5000, 5001],
+  "portsAttributes": {
+    "4200": { "label": "Angular", "onAutoForward": "openBrowser" },
+    "5000": { "label": "ASP.NET (http)" },
+    "5001": { "label": "ASP.NET (https)" }
+  },
+  "postCreateCommand": "npm i -g @angular/cli@^18 && dotnet tool restore || true && [ -d frontend ] && (cd frontend && npm ci) || true && [ -d api ] && (cd api && dotnet restore) || true",
+  "postStartCommand": "dotnet dev-certs https --trust || true",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csdevkit",
+        "ms-dotnettools.csharp",
+        "angular.ng-template",
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "files.exclude": {
+          "**/bin": true,
+          "**/obj": true,
+          "**/node_modules": true
+        }
+      }
+    }
+  }
+}
