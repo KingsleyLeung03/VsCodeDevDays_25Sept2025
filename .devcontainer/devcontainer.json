@@ -1,35 +1,37 @@
 {
-  "image": "mcr.microsoft.com/devcontainers/dotnet:8.0",
+  "name": "dotnet + angular",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "forwardPorts": [4200, 5000],
+  "runArgs": [
+    "--cap-add=SYS_PTRACE",
+    "--security-opt=seccomp=unconfined"
+  ],
+  "remoteEnv": {
+    "ASPNETCORE_URLS": "http://+:5000",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+    "CHOKIDAR_USEPOLLING": "true"
+  },
+  "postCreateCommand": "dotnet --info && node --version && npm --version && echo 'Dev container ready'",
   "features": {
-    "ghcr.io/devcontainers/features/node:1": { "version": "20" },
-    "ghcr.io/devcontainers/features/git:1": {}
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/common-utils:2": {}
   },
-  "remoteUser": "vscode",
-  "forwardPorts": [4200, 5000, 5001],
-  "portsAttributes": {
-    "4200": { "label": "Angular", "onAutoForward": "openBrowser" },
-    "5000": { "label": "ASP.NET (http)" },
-    "5001": { "label": "ASP.NET (https)" }
-  },
-  "postCreateCommand": "npm i -g @angular/cli@^18 && dotnet tool restore || true && [ -d frontend ] && (cd frontend && npm ci) || true && [ -d api ] && (cd api && dotnet restore) || true",
-  "postStartCommand": "dotnet dev-certs https --trust || true",
   "customizations": {
     "vscode": {
       "extensions": [
         "ms-dotnettools.csdevkit",
-        "ms-dotnettools.csharp",
-        "angular.ng-template",
-        "esbenp.prettier-vscode",
-        "dbaeumer.vscode-eslint"
+        "ms-dotnettools.csharp",        // C# / .NET debugging
+        "Angular.ng-template",          // Angular Language Service
+        "ms-vscode.js-debug-nightly"    // JS debugger (optional but nice)
       ],
       "settings": {
-        "editor.formatOnSave": true,
-        "files.exclude": {
-          "**/bin": true,
-          "**/obj": true,
-          "**/node_modules": true
-        }
+        "dotnet.server.useOmnisharp": false,
+        "remote.autoForwardPorts": true,
+        "debug.javascript.usePreviewAutoAttach": true
       }
     }
-  }
+  },
+  "remoteUser": "vscode"
 }
