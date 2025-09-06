@@ -1,29 +1,29 @@
 {
   "configurations": [
-    {
-      "name": "API (.NET)",
-      "type": "coreclr",
-      "request": "launch",
-      "preLaunchTask": "build api",
-      "program": "${workspaceFolder}/api/bin/Debug/net9.0/api.dll",
-      "cwd": "${workspaceFolder}/api",
-      "env": { "ASPNETCORE_URLS": "http://+:5000" },
-      "justMyCode": true
-    },
-    { "name": "API (.NET) - Attach (watch)", "type": "coreclr", "request": "attach", "justMyCode": true },
-    {
-      "name": "Angular (Chrome)",
-      "type": "pwa-chrome",
-      "request": "launch",
-      "url": "http://localhost:4200",
-      "webRoot": "${workspaceFolder}/web",
-      "preLaunchTask": "ng serve",
-      "sourceMaps": true,
-      "resolveSourceMapLocations": ["${workspaceFolder}/web/**","!**/node_modules/**"]
-    }
-  ],
-  "compounds": [
-    { "name": "API + Angular", "configurations": ["API (.NET)", "Angular (Chrome)"] },
-    { "name": "API (watch) + Angular", "configurations": ["API (.NET) - Attach (watch)", "Angular (Chrome)"], "preLaunchTask": "watch api" }
+  //   {
+  //     "name": "API (.NET)",
+  //     "type": "coreclr",
+  //     "request": "launch",
+  //     "preLaunchTask": "build api",
+  //     "program": "${workspaceFolder}/api/bin/Debug/net9.0/api.dll",
+  //     "cwd": "${workspaceFolder}/api",
+  //     "env": { "ASPNETCORE_URLS": "http://+:5000" },
+  //     "justMyCode": true
+  //   },
+  //   { "name": "API (.NET) - Attach (watch)", "type": "coreclr", "request": "attach", "justMyCode": true },
+  //   {
+  //     "name": "Angular (Chrome)",
+  //     "type": "pwa-chrome",
+  //     "request": "launch",
+  //     "url": "http://localhost:4200",
+  //     "webRoot": "${workspaceFolder}/web",
+  //     "preLaunchTask": "ng serve",
+  //     "sourceMaps": true,
+  //     "resolveSourceMapLocations": ["${workspaceFolder}/web/**","!**/node_modules/**"]
+  //   }
+  // ],
+  // "compounds": [
+  //   { "name": "API + Angular", "configurations": ["API (.NET)", "Angular (Chrome)"] },
+  //   { "name": "API (watch) + Angular", "configurations": ["API (.NET) - Attach (watch)", "Angular (Chrome)"], "preLaunchTask": "watch api" }
   ]
 }
