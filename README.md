@@ -168,3 +168,7 @@
 
 # Dev Container Tips
 - devcontainer up --workspace-folder .
+- code --folder-uri "vscode-remote://dev-container+<container_id_or_name>/workspace"
+- code --folder-uri "vscode-remote://dev-container+vscodedevdays/workspace"
+- devcontainer build --workspace-folder . --image-name vscodedevdays
+- docker run -d -p 5000:5000 -p 4200:4200 -v $(pwd):/workspaces  --name vscodedevdays vscodedevdays:latest
