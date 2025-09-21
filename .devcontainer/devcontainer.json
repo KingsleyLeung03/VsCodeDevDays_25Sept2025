@@ -22,9 +22,10 @@
     "vscode": {
       "extensions": [
         "ms-dotnettools.csdevkit",
-        "ms-dotnettools.csharp",        // C# / .NET debugging
-        "Angular.ng-template",          // Angular Language Service
-        "ms-vscode.js-debug-nightly"    // JS debugger (optional but nice)
+        "ms-dotnettools.csharp",        
+        "Angular.ng-template",          
+        "ms-vscode.js-debug-nightly",
+        "humao.rest-client" 
       ],
       "settings": {
         "dotnet.server.useOmnisharp": false,
