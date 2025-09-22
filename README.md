@@ -33,6 +33,26 @@
     }
     ```
 - run `dotnet add package FastEndpoints` to add fast endpoints
+- update `Program.cs` to be the following
+    ```csharp
+    using api;
+    using FastEndpoints;
+    using Microsoft.EntityFrameworkCore;
+
+    var builder = WebApplication.CreateBuilder(args);
+    builder.Services.AddOpenApi();
+    builder.Services.AddFastEndpoints();
+    builder.Services.AddDbContext<ApiDbContext>(options =>
+        options.UseInMemoryDatabase("TodoApiDB"));
+
+    var app = builder.Build();
+    if (app.Environment.IsDevelopment())
+    {
+        app.MapOpenApi();
+    }
+    app.MapFastEndpoints();
+    app.Run();
+    ```
 
 - run `dotnet new class -o Endpoints -n ListTodosEndpoint` for List endpoint
     ```csharp
