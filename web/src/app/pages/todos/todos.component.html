@@ -1,0 +1,23 @@
+<div class="container">
+  <h2>Todos</h2>
+
+  <button (click)="createNew()">Create Todo</button>
+
+  <ul>
+    <li *ngFor="let todo of todos">
+      <input type="checkbox"
+             [checked]="todo.completedAt"
+             (change)="toggleComplete(todo)" />
+      <span [class.completed]="todo.completedAt">{{ todo.name }}</span>
+      <button (click)="edit(todo)">Edit</button>
+      <button (click)="delete(todo)">Delete</button>
+    </li>
+  </ul>
+
+  <div *ngIf="selectedTodo" class="edit-panel">
+    <h3>{{ selectedTodo.id ? 'Edit Todo' : 'New Todo' }}</h3>
+    <input [(ngModel)]="selectedTodo.name" placeholder="Todo name" />
+    <button (click)="save()">Save</button>
+    <button (click)="cancel()">Cancel</button>
+  </div>
+</div>

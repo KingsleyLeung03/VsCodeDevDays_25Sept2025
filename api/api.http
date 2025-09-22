@@ -15,15 +15,22 @@ Accept: application/json
 }
 
 ### Update an existing todo
-PUT {{baseUrl}}/api/todos/1
+PUT {{baseUrl}}/api/todos
 Content-Type: application/json
 Accept: application/json
 
 {
-"name": "Learn FastEndpoints (updated)",
+"id":1,
+"name": "tetete",
 "completedAt": null
 }
 
 ### Delete a todo
-DELETE {{baseUrl}}/api/todos/3
+DELETE {{baseUrl}}/api/todos
 Accept: application/json
+
+{
+    "id": 1,
+    "name": "asdasdsad",
+    "completedAt": null
+  }
