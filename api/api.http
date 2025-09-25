@@ -1,0 +1,36 @@
+@baseUrl = http://localhost:5000
+
+### List all todos
+GET {{baseUrl}}/api/todos
+Accept: application/json
+
+### Create a new todo
+POST {{baseUrl}}/api/todos
+Content-Type: application/json
+Accept: application/json
+
+{
+"name": "Learn FastEndpoints",
+"completedAt": null
+}
+
+### Update an existing todo
+PUT {{baseUrl}}/api/todos
+Content-Type: application/json
+Accept: application/json
+
+{
+"id":1,
+"name": "tetete",
+"completedAt": null
+}
+
+### Delete a todo
+DELETE {{baseUrl}}/api/todos
+Accept: application/json
+
+{
+    "id": 1,
+    "name": "asdasdsad",
+    "completedAt": null
+}
